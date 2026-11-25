@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import List, Union
 
 PathLike = Union[str, Path]
-_SEPARATORS = re.compile(r"[;:\s]+")
+_SEPARATORS = re.compile(r"[;:,\s]+")
 
 def load_series_txt(path: PathLike) -> List[float]:
     """Читает числа из .txt — по одному на строку."""

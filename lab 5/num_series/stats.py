@@ -1,5 +1,6 @@
 import math
 from typing import Dict, Sequence
+from collections import Counter
 def _ensure_not_empty(data: Sequence[float]) -> None:
  if not data:
     raise ValueError("Ряд пуст: расчёт статистики невозможен")
@@ -37,7 +38,7 @@ def unique_count(data: list) -> int: # проверяем, что нам не п
 
 def shannon_entropy(data: list) -> float:
     _ensure_not_empty(data)
-    counts = count(data) #считаем сколько раз встречается каждое число 
+    counts = Counter(data) #считаем сколько раз встречается каждое число 
     total = len(data) #общее количество чисел в ряду
     entropy = 0.0
     for count in counts.values():
