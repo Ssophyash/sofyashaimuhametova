@@ -12,3 +12,8 @@ def sort_by_keys(reg, ids, *keys, reverse=False):
         if k not in KEYS:
             raise ValueError(f"неизвестный ключ сортировки: {k!r}")
     return sorted(ids, key=lambda sid: tuple(reg.records[sid][k] for k in keys), reverse=reverse)
+def binary_search(reg, ids, key, value):
+    for sid in ids:
+        if reg.records[sid][key] == value:
+            return sid
+    return None
