@@ -72,26 +72,31 @@ class Registry:
         return set(self.records)
     # storage.py — слой реестра и индексов; ссылки проверяет тот, кто их держит
     def remove_reference(self, name, value):
- # Меню 8. Отказ с текстом причины при наличии ссылок.
         if name not in DICTS:
             raise KeyError(f"нет такого справочника: {name!r}")
+            
         used = []
+        
         if name == "products":
             ids = self.by_product.get(value, set())
-        if ids:
-            used.append(f"by_product: {len(ids)} записей")
+            if ids:
+                used.append(f"by_product: {len(ids)} записей")
+                
         elif name == "statuses":
             ids = self.by_status.get(value, set())
             if ids:
                 used.append(f"by_status: {len(ids)} записей")
+                
         elif name == "transports":
             count = sum(1 for r in self.records.values() if r["transport"] == value)
             if count:
                 used.append(f"records: {count} записей (индекса нет)")
-            if used:
-                return False, "значение используется — " + "; ".join(used)
-            ok = remove_reference(name, value) # models: диск, не индексы
-            return ok, "" if ok else "значения нет в справочнике"
+                
+        if used:
+            return False, "значение используется — " + "; ".join(used)
+            
+        ok = remove_reference(name, value)
+        return ok, "" if ok else "значения нет в справочнике"
     def edit(self, shipment_id, **fields):
  # Меню 9. Смена индексированного поля:
  # _index_remove по старым значениям -> обновить поля -> _index_add по новым - >save.

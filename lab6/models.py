@@ -34,7 +34,6 @@ def add_reference(name, value):
     with open(DICT_PATH, "w", encoding="utf-8") as fh:
         json.dump({k: sorted(v) for k, v in DICTS.items()}, fh, ensure_ascii=False, indent=2)
     return True
-
 def make_shipment(shipment_id, date, product, volume, destination, transport, status):
     """Создаёт запись-дикт и проверяет значения по пополняемым справочникам."""
     if product not in PRODUCTS:

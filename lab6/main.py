@@ -146,7 +146,15 @@ def cmd_summary(reg):
     for status, tons in sorted(s["volume_by_status"].items()):
         print(f" {status:<12} {tons:.0f}".replace(",", " "))
     print(f"Уникальных пунктов назначения: {s['unique_destinations']} (из {s['shipments']} записей)")
-
+def cmd_export(reg):
+    ids = reg.all_ids()
+    if not ids:
+        print("реестр пуст - экспорт отклонён")
+        return
+    if export_summary(reg, ids):
+        print("сводка записана в summary.json")
+    else:
+        print("не удалось записать сводку")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true", help="заполнить демо-набором при старте")
@@ -168,7 +176,6 @@ def main():
         '9': ('Редактировать запись', cmd_edit),
         "0": ("Экспорт сводки(summary.json)", cmd_export),
     }
-
     while True:
         print()
         for k, (label, _) in menu.items():
